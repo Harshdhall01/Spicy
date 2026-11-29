@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import Workspace from "@/components/Workspace";
 import Landing from "@/components/Landing";
+import DemoPlayer from "@/components/DemoPlayer";
 import type { AgentSpec } from "@/lib/schema";
 
 const STEPS = ["Understanding your request", "Designing persona & tone", "Writing system prompt", "Choosing voice & language", "Adding guardrails", "Creating agent on ElevenLabs", "Ready"];
@@ -13,6 +14,7 @@ export default function Home() {
   const [err, setErr] = useState("");
   const [result, setResult] = useState<{ spec: AgentSpec; agentId: string; demo: boolean } | null>(null);
   const [listening, setListening] = useState(false);
+  const [showDemo, setShowDemo] = useState(false);
   const recRef = useRef<any>(null);
   const taRef = useRef<HTMLInputElement>(null);
 
@@ -63,7 +65,18 @@ export default function Home() {
     );
 
   return (
-    <Landing text={text} setText={setText} onBuild={build} onDictate={dictate} onTemplate={useTemplate}
-      listening={listening} err={err} inputRef={taRef} />
+    <>
+      <Landing text={text} setText={setText} onBuild={build} onDictate={dictate} onTemplate={useTemplate}
+        listening={listening} err={err} inputRef={taRef} />
+
+      <button
+        onClick={() => setShowDemo(true)}
+        className="fixed bottom-6 right-6 z-40 rounded-full bg-orange-500 px-5 py-3 text-sm font-medium text-white shadow-lg hover:bg-orange-600"
+      >
+        ▶ Try demo call
+      </button>
+
+      {showDemo && <DemoPlayer onClose={() => setShowDemo(false)} />}
+    </>
   );
 }
